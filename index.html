@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101b24">
+    <link rel="icon" href="data:,">
+    <title>Common Ground — A Real-Time Strategy Game</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <main class="game-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Common Ground home">
+          <span class="brand-mark" aria-hidden="true">CG</span>
+          <span>COMMON GROUND<small>COMMUNITY RESPONSE SIMULATOR</small></span>
+        </a>
+        <div class="top-controls">
+          <span class="live-indicator"><span></span> LIVE SIMULATION</span>
+          <button class="control-button" id="speed-button" type="button">Speed: 1x</button>
+          <button class="control-button" id="pause-button" type="button">Pause</button>
+        </div>
+      </header>
+
+      <section class="intro">
+        <div>
+          <p class="eyebrow">SCENARIO 01 <span>•</span> HARBOR CITY</p>
+          <h1>Keep the city together.</h1>
+          <p class="intro-copy">Tensions are rising across Harbor City. Listen, meet urgent needs, and share reliable information to help every neighborhood find a way forward.</p>
+        </div>
+        <div class="clock-panel" aria-label="Simulation time">
+          <span class="clock-label">TIME ELAPSED</span>
+          <strong id="clock">00:00</strong>
+          <span class="clock-subtitle">A real-time community strategy</span>
+        </div>
+      </section>
+
+      <section class="stats" aria-label="City status">
+        <article class="stat-card">
+          <span class="stat-label">COMMUNITY TRUST</span>
+          <div class="stat-row"><strong id="trust-value">42</strong><span>/ 100</span><span class="stat-note" id="trust-note">Building</span></div>
+          <div class="stat-track"><span id="trust-bar" class="trust-fill"></span></div>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">PUBLIC SAFETY</span>
+          <div class="stat-row"><strong id="safety-value">100</strong><span>/ 100</span><span class="stat-note" id="safety-note">Stable</span></div>
+          <div class="stat-track"><span id="safety-bar" class="safety-fill"></span></div>
+        </article>
+        <article class="stat-card resource-card">
+          <span class="stat-label">RESPONSE FUND</span>
+          <div class="stat-row"><strong id="fund-value">$700</strong><span class="stat-note">Available</span></div>
+          <div class="resource-caption">Use resources where neighbors need them most.</div>
+        </article>
+        <article class="stat-card resource-card">
+          <span class="stat-label">OUTREACH TEAMS</span>
+          <div class="stat-row"><strong id="team-value">3</strong><span class="stat-note">Available</span></div>
+          <div class="resource-caption">Listening teams return after each visit.</div>
+        </article>
+      </section>
+
+      <div class="workspace">
+        <section class="districts-panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">CITY OVERVIEW</p>
+              <h2>Neighborhoods</h2>
+            </div>
+            <span class="selection-hint">Select a neighborhood to coordinate support</span>
+          </div>
+          <div id="district-grid" class="district-grid" aria-label="Neighborhood map"></div>
+          <div class="map-legend">
+            <span><i class="legend-dot calm"></i> Calm</span>
+            <span><i class="legend-dot strained"></i> Strained</span>
+            <span><i class="legend-dot critical"></i> Needs urgent support</span>
+          </div>
+          <div class="goal-strip">
+            <span class="goal-icon" aria-hidden="true">◎</span>
+            <span><strong>Your goal</strong> Bring tensions down in every neighborhood and sustain a safe, trusted city.</span>
+          </div>
+        </section>
+
+        <aside class="response-panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">COORDINATE A RESPONSE</p>
+              <h2>City hall</h2>
+            </div>
+          </div>
+          <div class="target-card">
+            <span class="target-label">SELECTED NEIGHBORHOOD</span>
+            <strong id="selected-name">Riverside</strong>
+            <span id="selected-issue" class="target-issue">Transit disruption</span>
+          </div>
+          <div class="action-list">
+            <button class="action-button" id="listen-button" type="button">
+              <span class="action-icon listen-icon" aria-hidden="true">◌</span>
+              <span class="action-copy"><strong>Send a listening team</strong><small>Meet residents and ease tensions over time.</small><small class="action-cost">Uses 1 outreach team · 10 sec</small></span>
+              <span class="action-arrow" aria-hidden="true">→</span>
+            </button>
+            <button class="action-button" id="aid-button" type="button">
+              <span class="action-icon aid-icon" aria-hidden="true">＋</span>
+              <span class="action-copy"><strong>Open a relief hub</strong><small>Provide essentials and a welcoming place to regroup.</small><small class="action-cost">Costs $180 · 18 sec</small></span>
+              <span class="action-arrow" aria-hidden="true">→</span>
+            </button>
+            <button class="action-button" id="update-button" type="button">
+              <span class="action-icon update-icon" aria-hidden="true">↗</span>
+              <span class="action-copy"><strong>Share a verified update</strong><small>Reduce rumors with clear, reliable information citywide.</small><small class="action-cost" id="update-cost">Available now</small></span>
+              <span class="action-arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+          <div class="advice-box">
+            <span class="advice-mark" aria-hidden="true">i</span>
+            <p><strong>Stay attentive.</strong> The simulation keeps running in real time. You can pause or speed it up at any moment.</p>
+          </div>
+        </aside>
+      </div>
+
+      <section class="activity-panel">
+        <div class="activity-heading">
+          <div><p class="eyebrow">CITY DESK</p><h2>Latest updates</h2></div>
+          <span class="activity-live"><i></i> AUTO-UPDATING</span>
+        </div>
+        <ol id="activity-log" class="activity-log" aria-live="polite"></ol>
+      </section>
+
+      <footer>COMMON GROUND <span>•</span> A fictional community-safety strategy game</footer>
+    </main>
+
+    <div id="end-screen" class="end-screen" hidden>
+      <section class="end-card" role="dialog" aria-modal="true" aria-labelledby="end-title">
+        <p id="end-eyebrow" class="eyebrow">SCENARIO COMPLETE</p>
+        <h2 id="end-title">A city moving forward.</h2>
+        <p id="end-message"></p>
+        <button id="restart-button" class="primary-button" type="button">Play again</button>
+      </section>
+    </div>
+    <script src="game.js"></script>
+  </body>
+</html>
