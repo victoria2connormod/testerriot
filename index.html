@@ -25,8 +25,16 @@
       <section class="intro">
         <div>
           <p class="eyebrow">SCENARIO 01 <span>•</span> HARBOR CITY</p>
-          <h1>Keep the city together.</h1>
-          <p class="intro-copy">Tensions are rising across Harbor City. Listen, meet urgent needs, and share reliable information to help every neighborhood find a way forward.</p>
+          <h1>Two sides. One city.</h1>
+          <p class="intro-copy" id="campaign-description">Manage a fictional city response through dialogue, public information, and community support.</p>
+          <nav class="campaign-switch" aria-label="Choose a campaign">
+            <button class="campaign-choice selected" id="city-side-button" type="button" aria-pressed="true">
+              <strong>Police response</strong><small>Protect safety and restore calm</small>
+            </button>
+            <button class="campaign-choice" id="crowd-side-button" type="button" aria-pressed="false">
+              <strong>Rioters' coalition</strong><small>Build support for civic demands</small>
+            </button>
+          </nav>
         </div>
         <div class="clock-panel" aria-label="Simulation time">
           <span class="clock-label">TIME ELAPSED</span>
@@ -37,7 +45,7 @@
 
       <section class="stats" aria-label="City status">
         <article class="stat-card">
-          <span class="stat-label">COMMUNITY TRUST</span>
+          <span class="stat-label">PUBLIC SUPPORT</span>
           <div class="stat-row"><strong id="trust-value">42</strong><span>/ 100</span><span class="stat-note" id="trust-note">Building</span></div>
           <div class="stat-track"><span id="trust-bar" class="trust-fill"></span></div>
         </article>
@@ -47,14 +55,14 @@
           <div class="stat-track"><span id="safety-bar" class="safety-fill"></span></div>
         </article>
         <article class="stat-card resource-card">
-          <span class="stat-label">RESPONSE FUND</span>
+          <span class="stat-label" id="fund-label">RESPONSE FUND</span>
           <div class="stat-row"><strong id="fund-value">$700</strong><span class="stat-note">Available</span></div>
-          <div class="resource-caption">Use resources where neighbors need them most.</div>
+          <div class="resource-caption" id="fund-caption">Use funds for neighborhood support.</div>
         </article>
         <article class="stat-card resource-card">
-          <span class="stat-label">OUTREACH TEAMS</span>
+          <span class="stat-label" id="team-label">RESPONSE TEAMS</span>
           <div class="stat-row"><strong id="team-value">3</strong><span class="stat-note">Available</span></div>
-          <div class="resource-caption">Listening teams return after each visit.</div>
+          <div class="resource-caption" id="team-caption">Teams return after each visit.</div>
         </article>
       </section>
 
@@ -75,15 +83,16 @@
           </div>
           <div class="goal-strip">
             <span class="goal-icon" aria-hidden="true">◎</span>
-            <span><strong>Your goal</strong> Bring tensions down in every neighborhood and sustain a safe, trusted city.</span>
+            <div class="goal-copy"><strong id="goal-label">Response objective</strong><span id="goal-text">Bring tension down across the city while protecting safety.</span></div>
+            <div class="goal-progress"><span id="objective-value">0%</span><span class="goal-track"><span id="objective-bar"></span></span></div>
           </div>
         </section>
 
         <aside class="response-panel">
           <div class="section-heading">
             <div>
-              <p class="eyebrow">COORDINATE A RESPONSE</p>
-              <h2>City hall</h2>
+              <p class="eyebrow" id="side-eyebrow">COORDINATE A RESPONSE</p>
+              <h2 id="side-title">City hall</h2>
             </div>
           </div>
           <div class="target-card">
@@ -92,25 +101,25 @@
             <span id="selected-issue" class="target-issue">Transit disruption</span>
           </div>
           <div class="action-list">
-            <button class="action-button" id="listen-button" type="button">
+            <button class="action-button" id="action-one-button" type="button">
               <span class="action-icon listen-icon" aria-hidden="true">◌</span>
-              <span class="action-copy"><strong>Send a listening team</strong><small>Meet residents and ease tensions over time.</small><small class="action-cost">Uses 1 outreach team · 10 sec</small></span>
+              <span class="action-copy"><strong id="action-one-title"></strong><small id="action-one-description"></small><small class="action-cost" id="action-one-cost"></small></span>
               <span class="action-arrow" aria-hidden="true">→</span>
             </button>
-            <button class="action-button" id="aid-button" type="button">
+            <button class="action-button" id="action-two-button" type="button">
               <span class="action-icon aid-icon" aria-hidden="true">＋</span>
-              <span class="action-copy"><strong>Open a relief hub</strong><small>Provide essentials and a welcoming place to regroup.</small><small class="action-cost">Costs $180 · 18 sec</small></span>
+              <span class="action-copy"><strong id="action-two-title"></strong><small id="action-two-description"></small><small class="action-cost" id="action-two-cost"></small></span>
               <span class="action-arrow" aria-hidden="true">→</span>
             </button>
-            <button class="action-button" id="update-button" type="button">
+            <button class="action-button" id="action-three-button" type="button">
               <span class="action-icon update-icon" aria-hidden="true">↗</span>
-              <span class="action-copy"><strong>Share a verified update</strong><small>Reduce rumors with clear, reliable information citywide.</small><small class="action-cost" id="update-cost">Available now</small></span>
+              <span class="action-copy"><strong id="action-three-title"></strong><small id="action-three-description"></small><small class="action-cost" id="action-three-cost"></small></span>
               <span class="action-arrow" aria-hidden="true">→</span>
             </button>
           </div>
           <div class="advice-box">
             <span class="advice-mark" aria-hidden="true">i</span>
-            <p><strong>Stay attentive.</strong> The simulation keeps running in real time. You can pause or speed it up at any moment.</p>
+            <p><strong>Stay attentive.</strong> This fictional simulation uses abstract strategy mechanics. Pause or change speed at any time.</p>
           </div>
         </aside>
       </div>
@@ -123,7 +132,7 @@
         <ol id="activity-log" class="activity-log" aria-live="polite"></ol>
       </section>
 
-      <footer>COMMON GROUND <span>•</span> A fictional community-safety strategy game</footer>
+      <footer>COMMON GROUND <span>•</span> A fictional, abstract strategy game</footer>
     </main>
 
     <div id="end-screen" class="end-screen" hidden>
