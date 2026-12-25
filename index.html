@@ -3,9 +3,9 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#101b24">
+    <meta name="theme-color" content="#11191e">
     <link rel="icon" href="data:,">
-    <title>Common Ground — A Real-Time Strategy Game</title>
+    <title>Common Ground — Street Tactics</title>
     <link rel="stylesheet" href="style.css">
   </head>
   <body>
@@ -13,134 +13,98 @@
       <header class="topbar">
         <a class="brand" href="#" aria-label="Common Ground home">
           <span class="brand-mark" aria-hidden="true">CG</span>
-          <span>COMMON GROUND<small>COMMUNITY RESPONSE SIMULATOR</small></span>
+          <span>COMMON GROUND<small>STREET TACTICS</small></span>
         </a>
+        <div class="round-label"><i></i> HARBOR CITY · SCENARIO 01</div>
         <div class="top-controls">
-          <span class="live-indicator"><span></span> LIVE SIMULATION</span>
-          <button class="control-button" id="speed-button" type="button">Speed: 1x</button>
+          <span class="live-indicator"><span></span> LIVE</span>
+          <button class="control-button" id="speed-button" type="button">1×</button>
           <button class="control-button" id="pause-button" type="button">Pause</button>
         </div>
       </header>
 
-      <section class="intro">
+      <section class="battle-header">
         <div>
-          <p class="eyebrow">SCENARIO 01 <span>•</span> HARBOR CITY</p>
-          <h1>Two sides. One city.</h1>
-          <p class="intro-copy" id="campaign-description">Manage a fictional city response through dialogue, public information, and community support.</p>
-          <nav class="campaign-switch" aria-label="Choose a campaign">
-            <button class="campaign-choice selected" id="city-side-button" type="button" aria-pressed="true">
-              <strong>Police response</strong><small>Protect safety and restore calm</small>
-            </button>
-            <button class="campaign-choice" id="crowd-side-button" type="button" aria-pressed="false">
-              <strong>Rioters' coalition</strong><small>Build support for civic demands</small>
-            </button>
-          </nav>
+          <p class="eyebrow">REAL-TIME TACTICAL SIMULATION</p>
+          <h1>Harbor Square</h1>
+          <p class="subtitle">Compete for three public spaces. Your orders and the crowd's mood shape how the confrontation unfolds.</p>
         </div>
-        <div class="clock-panel" aria-label="Simulation time">
-          <span class="clock-label">TIME ELAPSED</span>
-          <strong id="clock">00:00</strong>
-          <span class="clock-subtitle">A real-time community strategy</span>
+        <div class="match-clock">
+          <span>SCENARIO TIME</span>
+          <strong id="clock">03:00</strong>
+          <small id="round-status">LIVE SCENARIO</small>
         </div>
       </section>
 
-      <section class="stats" aria-label="City status">
-        <article class="stat-card">
-          <span class="stat-label">PUBLIC SUPPORT</span>
-          <div class="stat-row"><strong id="trust-value">42</strong><span>/ 100</span><span class="stat-note" id="trust-note">Building</span></div>
-          <div class="stat-track"><span id="trust-bar" class="trust-fill"></span></div>
+      <section class="scoreboard" aria-label="Scenario status">
+        <article class="score-card police-score">
+          <div class="score-identity"><span class="faction-mark">P</span><span><small>POLICE</small><strong id="police-score">00</strong></span></div>
+          <div class="score-meter"><span id="police-meter"></span></div>
+          <span class="score-caption" id="police-morale">Unit cohesion 100%</span>
         </article>
-        <article class="stat-card">
-          <span class="stat-label">PUBLIC SAFETY</span>
-          <div class="stat-row"><strong id="safety-value">100</strong><span>/ 100</span><span class="stat-note" id="safety-note">Stable</span></div>
-          <div class="stat-track"><span id="safety-bar" class="safety-fill"></span></div>
+        <div class="score-divider"><span>VS</span></div>
+        <article class="score-card crowd-score">
+          <div class="score-identity"><span class="faction-mark">C</span><span><small>RIOTERS</small><strong id="crowd-score">00</strong></span></div>
+          <div class="score-meter"><span id="crowd-meter"></span></div>
+          <span class="score-caption" id="crowd-morale">Group morale 100%</span>
         </article>
-        <article class="stat-card resource-card">
-          <span class="stat-label" id="fund-label">RESPONSE FUND</span>
-          <div class="stat-row"><strong id="fund-value">$700</strong><span class="stat-note">Available</span></div>
-          <div class="resource-caption" id="fund-caption">Use funds for neighborhood support.</div>
-        </article>
-        <article class="stat-card resource-card">
-          <span class="stat-label" id="team-label">RESPONSE TEAMS</span>
-          <div class="stat-row"><strong id="team-value">3</strong><span class="stat-note">Available</span></div>
-          <div class="resource-caption" id="team-caption">Teams return after each visit.</div>
-        </article>
+        <div class="turn-card">
+          <span>YOU COMMAND</span>
+          <div class="side-switch" role="group" aria-label="Choose the side to command">
+            <button id="police-side-button" class="side-choice active" type="button" aria-pressed="true">Police</button>
+            <button id="crowd-side-button" class="side-choice" type="button" aria-pressed="false">Rioters</button>
+          </div>
+        </div>
       </section>
 
-      <div class="workspace">
-        <section class="districts-panel">
-          <div class="section-heading">
-            <div>
-              <p class="eyebrow">CITY OVERVIEW</p>
-              <h2>Neighborhoods</h2>
-            </div>
-            <span class="selection-hint">Select a neighborhood to coordinate support</span>
+      <section class="battlefield-panel">
+        <div class="battlefield-heading">
+          <div><span class="panel-kicker">LIVE TACTICAL VIEW</span><span class="map-note">HARBOR SQUARE · NORTH DISTRICT</span></div>
+          <div class="legend">
+            <span><i class="legend-police"></i> Police unit</span>
+            <span><i class="legend-crowd"></i> Crowd group</span>
+            <span><i class="legend-zone"></i> Objective</span>
           </div>
-          <div id="district-grid" class="district-grid" aria-label="Neighborhood map"></div>
-          <div class="map-legend">
-            <span><i class="legend-dot calm"></i> Calm</span>
-            <span><i class="legend-dot strained"></i> Strained</span>
-            <span><i class="legend-dot critical"></i> Needs urgent support</span>
-          </div>
-          <div class="goal-strip">
-            <span class="goal-icon" aria-hidden="true">◎</span>
-            <div class="goal-copy"><strong id="goal-label">Response objective</strong><span id="goal-text">Bring tension down across the city while protecting safety.</span></div>
-            <div class="goal-progress"><span id="objective-value">0%</span><span class="goal-track"><span id="objective-bar"></span></span></div>
-          </div>
-        </section>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="battlefield" aria-label="Top-down tactical map. Select your units and click a location to issue a movement order."></canvas>
+          <div class="canvas-overlay overlay-left">NORTH DISTRICT</div>
+          <div class="canvas-overlay overlay-right" id="map-phase">ESTABLISHING POSITIONS</div>
+          <div class="map-toast" id="map-toast" aria-live="polite"></div>
+        </div>
+        <div class="objective-row" id="objective-row" aria-label="Objective status"></div>
+      </section>
 
-        <aside class="response-panel">
-          <div class="section-heading">
-            <div>
-              <p class="eyebrow" id="side-eyebrow">COORDINATE A RESPONSE</p>
-              <h2 id="side-title">City hall</h2>
-            </div>
+      <section class="command-layout">
+        <div class="units-panel">
+          <div class="panel-heading"><div><span class="panel-kicker">YOUR FORCE</span><h2 id="force-title">Police units</h2></div><span class="select-hint">Select a unit on the map or here</span></div>
+          <div class="unit-roster" id="unit-roster"></div>
+          <p class="map-help"><span>HOW TO PLAY</span> Select a unit, choose an order, then click the map. Hold objectives to earn points. Click multiple units with Shift.</p>
+        </div>
+        <aside class="orders-panel">
+          <div class="panel-heading"><div><span class="panel-kicker">FIELD ORDERS</span><h2>Command</h2></div><span class="order-count" id="selection-count">0 selected</span></div>
+          <div class="order-buttons">
+            <button class="order-button active" data-order="move" type="button"><span class="order-icon">↗</span><span><strong>Move</strong><small>Click destination</small></span><kbd>M</kbd></button>
+            <button class="order-button" data-order="hold" type="button"><span class="order-icon">Ⅱ</span><span><strong>Hold</strong><small>Keep current position</small></span><kbd>H</kbd></button>
+            <button class="order-button" data-order="regroup" type="button"><span class="order-icon">⌂</span><span><strong>Regroup</strong><small>Return to starting area</small></span><kbd>R</kbd></button>
           </div>
-          <div class="target-card">
-            <span class="target-label">SELECTED NEIGHBORHOOD</span>
-            <strong id="selected-name">Riverside</strong>
-            <span id="selected-issue" class="target-issue">Transit disruption</span>
+          <div class="cohesion-box">
+            <div><span id="cohesion-label">SELECTED UNIT COHESION</span><strong id="cohesion-value">—</strong></div>
+            <div class="cohesion-meter"><span id="cohesion-meter"></span></div>
           </div>
-          <div class="action-list">
-            <button class="action-button" id="action-one-button" type="button">
-              <span class="action-icon listen-icon" aria-hidden="true">◌</span>
-              <span class="action-copy"><strong id="action-one-title"></strong><small id="action-one-description"></small><small class="action-cost" id="action-one-cost"></small></span>
-              <span class="action-arrow" aria-hidden="true">→</span>
-            </button>
-            <button class="action-button" id="action-two-button" type="button">
-              <span class="action-icon aid-icon" aria-hidden="true">＋</span>
-              <span class="action-copy"><strong id="action-two-title"></strong><small id="action-two-description"></small><small class="action-cost" id="action-two-cost"></small></span>
-              <span class="action-arrow" aria-hidden="true">→</span>
-            </button>
-            <button class="action-button" id="action-three-button" type="button">
-              <span class="action-icon update-icon" aria-hidden="true">↗</span>
-              <span class="action-copy"><strong id="action-three-title"></strong><small id="action-three-description"></small><small class="action-cost" id="action-three-cost"></small></span>
-              <span class="action-arrow" aria-hidden="true">→</span>
-            </button>
-          </div>
-          <div class="advice-box">
-            <span class="advice-mark" aria-hidden="true">i</span>
-            <p><strong>Stay attentive.</strong> This fictional simulation uses abstract strategy mechanics. Pause or change speed at any time.</p>
-          </div>
+          <div class="field-note"><span class="note-symbol">i</span><p>Clashes are stylized and non-graphic. Groups can physically confront each other; cohesion changes, but injuries and casualties are not tracked.</p></div>
         </aside>
-      </div>
-
-      <section class="activity-panel">
-        <div class="activity-heading">
-          <div><p class="eyebrow">CITY DESK</p><h2>Latest updates</h2></div>
-          <span class="activity-live"><i></i> AUTO-UPDATING</span>
-        </div>
-        <ol id="activity-log" class="activity-log" aria-live="polite"></ol>
       </section>
 
-      <footer>COMMON GROUND <span>•</span> A fictional, abstract strategy game</footer>
+      <footer>COMMON GROUND <span>•</span> FICTIONAL TACTICAL STRATEGY SIMULATION</footer>
     </main>
 
     <div id="end-screen" class="end-screen" hidden>
       <section class="end-card" role="dialog" aria-modal="true" aria-labelledby="end-title">
-        <p id="end-eyebrow" class="eyebrow">SCENARIO COMPLETE</p>
-        <h2 id="end-title">A city moving forward.</h2>
+        <p class="eyebrow" id="end-eyebrow">SCENARIO COMPLETE</p>
+        <h2 id="end-title">Scenario complete</h2>
         <p id="end-message"></p>
-        <button id="restart-button" class="primary-button" type="button">Play again</button>
+        <button id="restart-button" class="primary-button" type="button">Run it again</button>
       </section>
     </div>
     <script src="game.js"></script>
